@@ -17,4 +17,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware(['auth', 'nelayan'])
+    ->prefix('nelayan')
+    ->name('nelayan.')
+    ->group(function () {
+        // Armelia: dashboard, pembeli
+        // Maya: produk, profil
+        // Amara: pesanan
+    });
+
 require __DIR__.'/auth.php';
