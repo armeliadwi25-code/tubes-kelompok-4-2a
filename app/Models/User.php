@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
         return $this->role === 'nelayan';
     }
+
+    public function fisher()
+    {
+        return $this->hasOne(Fisher::class);
+    }
 }
