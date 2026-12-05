@@ -4,6 +4,7 @@ use App\Http\Controllers\BuyerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RegionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,9 +38,12 @@ Route::middleware(['auth', 'nelayan'])
     ->prefix('nelayan')
     ->name('nelayan.')
     ->group(function () {
-        // Armelia: dashboard, pembeli
+        // Armelia: dashboard, pembeli, wilayah
         Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
         Route::get('/pembeli', [BuyerController::class, 'index'])->name('buyers');
+        Route::resource('wilayah', RegionController::class)
+            ->parameters(['wilayah' => 'region'])
+            ->except(['show']);
     });
 
 require __DIR__ . '/auth.php';
