@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BuyerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\ProfileController;
@@ -38,6 +39,7 @@ Route::middleware(['auth', 'nelayan'])
     ->group(function () {
         // Armelia: dashboard, pembeli
         Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+        Route::get('/pembeli', [BuyerController::class, 'index'])->name('buyers');
     });
 
 require __DIR__ . '/auth.php';
