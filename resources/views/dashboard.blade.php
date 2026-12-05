@@ -1,17 +1,24 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
+@extends('layout')
+@section('content')
+<div class="card">
+  <h2>{{ $fisher->user->name }} ({{ $fisher->boat_name }})</h2>
+  <p>Wilayah: <b>{{ $fisher->region->name }}, {{ $fisher->region->province }}</b> · {{ $fisher->tpi_name }}</p>
+  <div class="grid">
+    <div class="card">
+      <div>Total penjualan</div>
+      <div class="price">Rp {{ number_format($totalSales, 0, ',', '.') }}</div>
     </div>
-</x-app-layout>
+    <div class="card" style="background:#d3f9d8">
+      <div>Tambahan pendapatan dibanding tengkulak</div>
+      <div class="price" style="color:#2b8a3e">Rp {{ number_format($extraIncome, 0, ',', '.') }}</div>
+    </div>
+  </div>
+</div>
+
+@includeIf('partials.orders')
+
+<div class="grid" style="grid-template-columns:2fr 1fr">
+  @includeIf('partials.products')
+  @includeIf('partials.product-form')
+</div>
+@endsection
