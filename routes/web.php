@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\NearbyController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,9 @@ foreach (['maya', 'amara'] as $file) {
         require __DIR__ . "/{$file}.php";
     }
 }
+
+// Rute Armelia untuk pembeli (tanpa login)
+Route::get('/tangkapan-terdekat', [NearbyController::class, 'index'])->name('nearby');
 
 Route::middleware(['auth', 'nelayan'])
     ->prefix('nelayan')
