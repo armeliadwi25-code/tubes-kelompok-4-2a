@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -7,8 +8,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Breeze mengarahkan user ke rute 'dashboard' setelah login.
+// Di sini kita teruskan ke dashboard nelayan.
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route('nelayan.dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -17,4 +20,20 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+// Rute Maya (beranda, login, produk) dan Amara (checkout, cek pesanan, pesanan masuk)
+// ada di file sendiri agar tidak bentrok saat merge. File dimuat kalau sudah ada.
+foreach (['maya', 'amara'] as $file) {
+    if (file_exists(__DIR__ . "/{$file}.php")) {
+        require __DIR__ . "/{$file}.php";
+    }
+}
+
+Route::middleware(['auth', 'nelayan'])
+    ->prefix('nelayan')
+    ->name('nelayan.')
+    ->group(function () {
+        // Armelia: dashboard, pembeli
+        Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    });
+
+require __DIR__ . '/auth.php';
