@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -35,13 +36,13 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        abort_unless($product->fisher_id === $this->fisher()->id, 403);
+        Gate::authorize('update', $product);
         return view('edit-product', compact('product'));
     }
 
     public function update(Request $r, Product $product)
     {
-        abort_unless($product->fisher_id === $this->fisher()->id, 403);
+       Gate::authorize('update', $product);
 
         $data = $r->validate([
             'name' => 'required|string|max:100',
@@ -65,7 +66,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        abort_unless($product->fisher_id === $this->fisher()->id, 403);
+        Gate::authorize('delete', $product);
 
         if ($product->photo) {
             Storage::disk('public')->delete($product->photo);
