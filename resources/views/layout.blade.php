@@ -66,7 +66,7 @@
       <form method="POST" action="{{ route('logout') }}" style="margin:0">@csrf<button class="pill fill">Keluar</button></form>
     @else
       <a class="pill" href="{{ route('login') }}">Masuk Nelayan</a>
-      <a class="pill fill" href="{{ route('login') }}">Daftar Nelayan</a>
+      <a class="pill fill" href="{{ route('register') }}">Daftar Nelayan</a>
     @endauth
   </div>
   @yield('cats')
